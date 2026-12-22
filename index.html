@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="js-off">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shuntian Zheng, University of Warwick: mmWave radar human sensing</title>
+  <meta name="description" content="PhD student at the University of Warwick. Physics-guided AI for privacy-preserving human sensing with mmWave radar: open-source tools, papers and CV.">
+  <link rel="canonical" href="https://zhengshuntian.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shuntian Zheng, physics-guided human sensing">
+  <meta property="og:description" content="PhD student at the University of Warwick. Physics-guided AI for privacy-preserving human sensing with mmWave radar: open-source tools, papers and CV.">
+  <meta property="og:url" content="https://zhengshuntian.github.io/">
+  <meta property="og:image" content="https://zhengshuntian.github.io/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Shuntian Zheng", "alternateName": "Zheng Shuntian", "jobTitle": "PhD Student in Computer Science", "url": "https://zhengshuntian.github.io/", "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Warwick"}, "alumniOf": "Beijing University of Posts and Telecommunications", "sameAs": ["https://warwick.ac.uk/fac/sci/dcs/people/u5592638/", "https://scholar.google.com/citations?user=rH0tMkwAAAAJ", "https://github.com/DandongExpress"]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#main">Shuntian Zheng</a>
+      <nav aria-label="Main">
+        <a href="#software">Software</a><a href="#service">Service</a><a href="#research">Research</a><a href="#publications">Papers</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap intro">
+      <div>
+        <h1>Shuntian Zheng</h1>
+        <p class="claim">I build AI that uses the physics of a signal to sense people without cameras.</p>
+        <p class="bio">I am a PhD student in Computer Science at the University of Warwick, supervised by <a href="https://warwick.ac.uk/fac/sci/dcs/people/yu_guan/">Dr Yu Guan</a>. I work mainly on 3D human pose estimation from millimetre-wave (mmWave) radar.</p>
+        <p class="bio">Until January 2027 I am visiting the National Institute of Informatics in Tokyo, working with Prof Akihiro Sugimoto on human-health sensing.</p>
+        <ul class="facts">
+          <li><a href="#software"><b><span id="starsum">103</span> GitHub stars</b></a> across 5 open-source projects for radar sensing</li>
+          <li><a href="#service"><b>Gold Reviewer, ICML 2026</b></a>, and program committee member for NeurIPS, CVPR, AAAI, IMWUT / UbiComp, BMVC and WACV</li>
+        </ul>
+        <div class="actions">
+          <a class="button" href="assets/Shuntian_Zheng_CV.pdf">Download CV (PDF)</a>
+          <a href="https://scholar.google.com/citations?user=rH0tMkwAAAAJ">Google Scholar</a>
+          <a href="https://github.com/DandongExpress">GitHub</a>
+          <a href="mailto:Shuntian.Zheng@warwick.ac.uk">Email</a>
+        </div>
+      </div>
+      <figure class="radar">
+        <canvas id="radar" role="img" aria-label="Simulated radar energy map of a walking person, shown as the raw signal, after a motion gate, and with the recovered skeleton."></canvas>
+        <div class="steps" role="group" aria-label="Processing step">
+          <button type="button" data-step="0" aria-pressed="true">Raw signal</button><button type="button" data-step="1" aria-pressed="false">Motion gate</button><button type="button" data-step="2" aria-pressed="false">Pose</button><button type="button" class="pause" id="pause">Pause</button>
+        </div>
+        <figcaption><p class="say" id="say"></p><p class="fine">Simulated illustration of the idea, not measured data.</p></figcaption>
+      </figure>
+    </div>
+
+    <section id="software">
+      <div class="wrap early">
+        <div>
+          <h2>Open-source software</h2>
+          <p class="lead">Code, tools and simulators that let other groups start on mmWave human sensing without rebuilding everything.</p>
+          <ul class="repos">
+            <li>
+              <a class="rname" href="https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation">PULSE</a>
+              <span class="stars"><span data-repo="Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation">37</span> stars</span>
+              <p>Doppler prompting for stable pose estimation. Code for the ICML 2026 paper.</p>
+            </li>
+            <li>
+              <a class="rname" href="https://github.com/DandongExpress/RadarHPE-Toolbox">RadarHPE-Toolbox</a>
+              <span class="stars"><span data-repo="RadarHPE-Toolbox">31</span> stars</span>
+              <p>One library for mmWave pose estimation: radar basics, shared data loaders, common metrics and a model zoo.</p>
+            </li>
+            <li>
+              <a class="rname" href="https://github.com/DandongExpress/PPPR">PPPR</a>
+              <span class="stars"><span data-repo="PPPR">24</span> stars</span>
+              <p>Joints as physical primitives fitted to the radar signal. Code for the IMWUT / UbiComp 2026 paper.</p>
+            </li>
+            <li>
+              <a class="rname" href="https://github.com/DandongExpress/Agile-MmWave-Hpe">Agile mmWave HPE</a>
+              <span class="stars"><span data-repo="Agile-MmWave-Hpe">8</span> stars</span>
+              <p>Pose estimation light enough for a Raspberry Pi. Code for the ICME 2026 paper.</p>
+            </li>
+            <li>
+              <a class="rname" href="https://github.com/DandongExpress/VideoRadarSim">VideoRadarSim</a>
+              <span class="stars"><span data-repo="VideoRadarSim">3</span> stars</span>
+              <p>A simulator that turns 3D human meshes into labelled radar heatmaps. Mesh recovery from video is in development.</p>
+            </li>
+          </ul>
+          <div class="links docs"><a href="https://github.com/DandongExpress/RadarHPE-Toolbox/blob/HEAD/docs/MmWave_Fundamentals.md">Learn radar fundamentals</a><a href="https://github.com/DandongExpress/RadarHPE-Toolbox/blob/HEAD/docs/Tutorials.md">Toolbox tutorials</a><a href="https://github.com/DandongExpress">All projects on GitHub</a></div>
+        </div>
+        <div id="service">
+          <h2>Academic service</h2>
+          <div class="gold"><h3>Gold Reviewer, ICML 2026</h3><p>Recognised by the program chairs among the top reviewers of the conference, based on area-chair ratings.</p></div>
+          <h3>Reviewer and program committee</h3>
+          <dl class="venues">
+            <div><dt>Machine learning</dt><dd>ICML, NeurIPS, AAAI</dd></div>
+            <div><dt>Computer vision</dt><dd>CVPR, BMVC, WACV</dd></div>
+            <div><dt>Ubiquitous computing</dt><dd>ACM IMWUT / UbiComp</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="wrap">
+        <h2>Research</h2>
+        <p class="lead">Radar works in the dark and records no faces, which suits homes and clinics. Its signal is also coarse and full of clutter. I use what physics already says about that signal, so that less has to be learned and the result is easier to trust.</p>
+
+        <article class="study">
+          <div>
+            <h3>What should represent a person in a radar signal?</h3>
+            <p>Heatmaps keep the body but also the clutter. Point clouds remove clutter but lose parts of the body. PPPR describes each joint as a Gaussian primitive that carries its position and velocity together with its scattering strength and Doppler, then fits those primitives to the signal.</p>
+            <p class="cite"><b>IMWUT / UbiComp 2026</b></p>
+            <div class="links"><a href="https://arxiv.org/abs/2512.23054">Paper</a><a href="https://github.com/DandongExpress/PPPR">Code</a></div>
+          </div>
+          <figure>
+            <a href="assets/pppr.webp"><img src="assets/pppr.webp" width="1600" height="618" loading="lazy" alt="PPPR pipeline: a radar heatmap gives a coarse motion state, joints are initialised as primitives, then optimised so that a simulated heatmap matches the real one."></a>
+            <figcaption>PPPR fits joint primitives until the heatmap they would produce matches the real one.</figcaption>
+          </figure>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>Which motion cues can be trusted?</h3>
+            <p>Doppler shows motion, but not only human motion. Used as an ordinary feature, it makes predicted poses jitter. PULSE scores each Doppler cue first and lets only the reliable ones guide the spatial reasoning. It has 12M parameters, takes 5.1 ms per frame, and can be plugged into existing models.</p>
+            <p class="cite"><b>ICML 2026</b></p>
+            <div class="links"><a href="https://arxiv.org/abs/2605.13233">Paper</a><a href="https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation">Code</a></div>
+          </div>
+          <figure>
+            <a href="assets/pulse.webp"><img src="assets/pulse.webp" width="1600" height="670" loading="lazy" alt="PULSE pipeline: spatial magnitude and Doppler are tokenised separately, Doppler tokens are gated by velocity, and the gated tokens guide a transformer that predicts pose."></a>
+            <figcaption>PULSE gates Doppler tokens before they reach the spatial tokens.</figcaption>
+          </figure>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>How much has to be learned at all?</h3>
+            <p>Range, angle and Doppler map directly to body shape and motion, so much of the usual learned front end can be replaced by fixed physics. This cuts parameters by 55.7% to 88.9% against representative baselines while keeping competitive accuracy, and runs at 18.2 frames per second on a Raspberry&nbsp;Pi&nbsp;5.</p>
+            <p class="cite"><b>ICME 2026</b></p>
+            <div class="links"><a href="https://arxiv.org/abs/2603.08236">Paper</a><a href="https://github.com/DandongExpress/Agile-MmWave-Hpe">Code</a></div>
+          </div>
+          <figure>
+            <div class="flow">
+              <div><strong>Radar frame</strong>Range, angle and Doppler</div>
+              <div class="fixed"><strong>Fixed physics, nothing to train</strong>
+                <ul><li>Keep the region a body can occupy</li><li>Keep motion that is locally consistent</li><li>Fuse torso, limb and joint scales</li></ul></div>
+              <div><strong>Small network</strong>5.1M parameters, outputs 17 joints in 3D</div>
+            </div>
+            <figcaption>The front end is deterministic. Only the last step is trained.</figcaption>
+          </figure>
+        </article>
+
+        <div class="other">
+          <div>
+            <h3>Radar beyond pose</h3>
+            <p>Recovering full body meshes from radar, and the statistics of how much a model can learn from a radar signal.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2605.08530">Body mesh, WACV 2027</a><a href="https://arxiv.org/abs/2612.29951">Speckle, TMLR</a><a href="https://arxiv.org/abs/2612.29965">Erasure, TMLR</a></div>
+          </div>
+          <div>
+            <h3>Video, language and robot models</h3>
+            <p>Methods that help large models use evidence better, for example by pruning video tokens without training or by retrieving past robot successes.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2603.05663">Evidence chain, ECCV 2026</a><a href="https://arxiv.org/abs/2601.21078">Modality bias, ACL 2026</a><a href="https://arxiv.org/abs/2611.41672">RAAG, ICLR 2027</a></div>
+          </div>
+          <div>
+            <h3>Image quality and aesthetics</h3>
+            <p>Work mostly from before my PhD, on how models judge exposure, colour and beauty in photographs, and how those judgements can be attacked.</p>
+            <div class="links"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/eda3ee49bf6e868c35dc741948517891-Abstract-Conference.html">Exposure, NeurIPS 2024</a><a href="https://doi.org/10.1109/iccv51070.2023.01996">Colour, ICCV 2023</a><a href="https://doi.org/10.1145/3581783.3611881">EAT, ACM MM 2023</a><a href="https://doi.org/10.1109/tip.2025.3594068">DA3Attacker, TIP 2025</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="wrap">
+        <h2>Publications</h2>
+        <div class="filters" role="group" aria-label="Filter publications"><button type="button" data-topic-filter="all" aria-pressed="true">All</button><button type="button" data-topic-filter="wireless" aria-pressed="false">Wireless sensing</button><button type="button" data-topic-filter="video" aria-pressed="false">Video, language and robotics</button><button type="button" data-topic-filter="image" aria-pressed="false">Image analysis and aesthetics</button></div>
+        <p class="count" id="count" aria-live="polite">Showing all 15 papers</p>
+        <p><a href="publications.bib" download>Download all as BibTeX</a></p>
+        <div class="pubgroup"><h3 class="group">First author</h3><ul>
+        <li class="pub" data-topic="wireless" data-first="1">
+          <div class="where">ICML 2026</div>
+          <div>
+            <p class="title">Doppler Prompting for Stable mmWave-based Human Pose Estimation</p>
+            <p class="authors"><b>Shuntian Zheng</b>, Jiaqi Li, Xiaoman Lu, Shuai He, Yu Guan</p>
+            <div class="links"><a href="https://arxiv.org/abs/2605.13233">arXiv</a><a href="https://openreview.net/forum?id=T4JzJ0V69W">OpenReview</a><a href="https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation">Code</a><details><summary>BibTeX</summary><pre>@inproceedings{zheng2026doppler,
+  title = {{Doppler Prompting for Stable mmWave-based Human Pose Estimation}},
+  author = {Shuntian Zheng and Jiaqi Li and Xiaoman Lu and Shuai He and Yu Guan},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year = {2026},
+  url = {https://arxiv.org/abs/2605.13233}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="wireless" data-first="1">
+          <div class="where">IMWUT / UbiComp 2026</div>
+          <div>
+            <p class="title">Person Parametric Physics-informed Representation for mmWave-based Human Pose Estimation</p>
+            <p class="authors"><b>Shuntian Zheng</b>, Jiaqi Li, Guangming Wang, Minzhe Ni, Arnad Palit, Giovanni Montana, Yu Guan</p>
+            <div class="links"><a href="https://arxiv.org/abs/2512.23054">arXiv</a><a href="https://github.com/DandongExpress/PPPR">Code</a><details><summary>BibTeX</summary><pre>@article{zheng2026person,
+  title = {{Person Parametric Physics-informed Representation for mmWave-based Human Pose Estimation}},
+  author = {Shuntian Zheng and Jiaqi Li and Guangming Wang and Minzhe Ni and Arnad Palit and Giovanni Montana and Yu Guan},
+  journal = {Proc. ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies (IMWUT / UbiComp)},
+  year = {2026},
+  url = {https://arxiv.org/abs/2512.23054}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="wireless" data-first="1">
+          <div class="where">ICME 2026<span>Spotlight</span></div>
+          <div>
+            <p class="title">Why Learn What Physics Already Knows? Realizing Agile mmWave-based Human Pose Estimation via Physics-Guided Preprocessing</p>
+            <p class="authors"><b>Shuntian Zheng</b>, Jiaqi Li, Minzhe Ni, Xiaoman Lu, Yu Guan</p>
+            <div class="links"><a href="https://arxiv.org/abs/2603.08236">arXiv</a><a href="https://doi.org/10.1109/icme66108.2026.11790633">DOI</a><a href="https://github.com/DandongExpress/Agile-MmWave-Hpe">Code</a><details><summary>BibTeX</summary><pre>@inproceedings{zheng2026learn,
+  title = {{Why Learn What Physics Already Knows? Realizing Agile mmWave-based Human Pose Estimation via Physics-Guided Preprocessing}},
+  author = {Shuntian Zheng and Jiaqi Li and Minzhe Ni and Xiaoman Lu and Yu Guan},
+  booktitle = {IEEE International Conference on Multimedia and Expo (ICME)},
+  pages = {1--6},
+  year = {2026},
+  doi = {10.1109/icme66108.2026.11790633}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="wireless" data-first="1">
+          <div class="where">TMLR<span>Accepted</span></div>
+          <div>
+            <p class="title">Speckle, Looks, and Coherent Nuisance: The Sample Complexity of Learning from Coherent Wireless Measurements</p>
+            <p class="authors"><b>Shuntian Zheng</b></p>
+            <div class="links"><a href="https://arxiv.org/abs/2612.29951">arXiv</a><details><summary>BibTeX</summary><pre>@article{zheng2026speckle,
+  title = {{Speckle, Looks, and Coherent Nuisance: The Sample Complexity of Learning from Coherent Wireless Measurements}},
+  author = {Shuntian Zheng},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year = {2026},
+  url = {https://arxiv.org/abs/2612.29951},
+  note = {Accepted}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="wireless" data-first="1">
+          <div class="where">TMLR<span>Accepted</span></div>
+          <div>
+            <p class="title">Learning under Target-Dependent Erasure: Risk Laws and Shift Propagation in Millimeter-Wave Pose Sensing</p>
+            <p class="authors"><b>Shuntian Zheng</b></p>
+            <div class="links"><a href="https://arxiv.org/abs/2612.29965">arXiv</a><details><summary>BibTeX</summary><pre>@article{zheng2026learning,
+  title = {{Learning under Target-Dependent Erasure: Risk Laws and Shift Propagation in Millimeter-Wave Pose Sensing}},
+  author = {Shuntian Zheng},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year = {2026},
+  url = {https://arxiv.org/abs/2612.29965},
+  note = {Accepted}
+}</pre></details></div>
+          </div>
+        </li>
+        </ul></div>
+        <div class="pubgroup"><h3 class="group">Co-author</h3><ul>
+        <li class="pub" data-topic="video" data-first="0">
+          <div class="where">ICLR 2027<span>Accepted</span></div>
+          <div>
+            <p class="title">RAAG: Training-Free Retrieval-Augmented Action Generation Guided by Gripper–Object Geometry from Successful Experience</p>
+            <p class="authors">Jiaqi Li, Guangming Wang, <b>Shuntian Zheng</b>, Zitong Zhang, Hoang Hai Pham, Yu Fang, Sai Gu, Hesheng Wang, Yu Guan</p>
+            <div class="links"><a href="https://arxiv.org/abs/2611.41672">arXiv</a><details><summary>BibTeX</summary><pre>@inproceedings{li2027raag,
+  title = {{RAAG: Training-Free Retrieval-Augmented Action Generation Guided by Gripper--Object Geometry from Successful Experience}},
+  author = {Jiaqi Li and Guangming Wang and Shuntian Zheng and Zitong Zhang and Hoang Hai Pham and Yu Fang and Sai Gu and Hesheng Wang and Yu Guan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year = {2027},
+  url = {https://arxiv.org/abs/2611.41672},
+  note = {Accepted}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="wireless" data-first="0">
+          <div class="where">WACV 2027<span>Accepted</span></div>
+          <div>
+            <p class="title">A Two-Stage Shape- and Motion-Aware Framework for mmWave-based Human Mesh Recovery</p>
+            <p class="authors">Hoang Hai Pham, <b>Shuntian Zheng</b>, Jiaqi Li, Yu Guan</p>
+            <div class="links"><a href="https://arxiv.org/abs/2605.08530">arXiv</a><details><summary>BibTeX</summary><pre>@inproceedings{pham2027twostage,
+  title = {{A Two-Stage Shape- and Motion-Aware Framework for mmWave-based Human Mesh Recovery}},
+  author = {Hoang Hai Pham and Shuntian Zheng and Jiaqi Li and Yu Guan},
+  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year = {2027},
+  url = {https://arxiv.org/abs/2605.08530},
+  note = {Accepted}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="video" data-first="0">
+          <div class="where">ECCV 2026</div>
+          <div>
+            <p class="title">Keeping the Evidence Chain: Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding</p>
+            <p class="authors">Jiaqi Li, <b>Shuntian Zheng</b>, Yixian Shen, Jia-Hong Huang, Xiaoman Lu, Minzhe Ni, Yu Guan</p>
+            <div class="links"><a href="https://arxiv.org/abs/2603.05663">arXiv</a><a href="https://doi.org/10.1007/978-3-032-37095-2_30">DOI</a><details><summary>BibTeX</summary><pre>@inproceedings{li2026keeping,
+  title = {{Keeping the Evidence Chain: Semantic Evidence Allocation for Training-Free Token Pruning in Video Temporal Grounding}},
+  author = {Jiaqi Li and Shuntian Zheng and Yixian Shen and Jia-Hong Huang and Xiaoman Lu and Minzhe Ni and Yu Guan},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  pages = {549--567},
+  year = {2026},
+  doi = {10.1007/978-3-032-37095-2_30}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="video" data-first="0">
+          <div class="where">ACL 2026</div>
+          <div>
+            <p class="title">Towards Mitigating Modality Bias in Vision-Language Models for Temporal Action Localization</p>
+            <p class="authors">Jiaqi Li, Guangming Wang, <b>Shuntian Zheng</b>, Minzhe Ni, Xiaoman Lu, Guanghui Ye, Yu Guan</p>
+            <div class="links"><a href="https://arxiv.org/abs/2601.21078">arXiv</a><a href="https://doi.org/10.18653/v1/2026.acl-long.508">DOI</a><details><summary>BibTeX</summary><pre>@inproceedings{li2026towards,
+  title = {{Towards Mitigating Modality Bias in Vision-Language Models for Temporal Action Localization}},
+  author = {Jiaqi Li and Guangming Wang and Shuntian Zheng and Minzhe Ni and Xiaoman Lu and Guanghui Ye and Yu Guan},
+  booktitle = {Association for Computational Linguistics (ACL)},
+  pages = {11087--11104},
+  year = {2026},
+  doi = {10.18653/v1/2026.acl-long.508}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="image" data-first="0">
+          <div class="where">BMVC 2026</div>
+          <div>
+            <p class="title">FairReL: Deepfake Detection using Fairness-Aware Representation Learning</p>
+            <p class="authors">Xiaoman Lu, Jiaqi Li, <b>Shuntian Zheng</b>, Huiping Chen, Yu Guan</p>
+            <div class="links"><a href="https://arxiv.org/abs/2608.28777">arXiv</a><a href="https://github.com/xiaoman89/FairReL">Code</a><details><summary>BibTeX</summary><pre>@inproceedings{lu2026fairrel,
+  title = {{FairReL: Deepfake Detection using Fairness-Aware Representation Learning}},
+  author = {Xiaoman Lu and Jiaqi Li and Shuntian Zheng and Huiping Chen and Yu Guan},
+  booktitle = {British Machine Vision Conference (BMVC)},
+  year = {2026},
+  url = {https://arxiv.org/abs/2608.28777}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="image" data-first="0">
+          <div class="where">IEEE TIP 2025</div>
+          <div>
+            <p class="title">DA3Attacker: A Diffusion-Based Attacker Against Aesthetics-Oriented Black-Box Models</p>
+            <p class="authors">Shuai He, <b>Shuntian Zheng</b>, Anlong Ming, Yanni Wang, Huadong Ma</p>
+            <div class="links"><a href="https://doi.org/10.1109/tip.2025.3594068">DOI</a><details><summary>BibTeX</summary><pre>@article{he2025da3attacker,
+  title = {{DA3Attacker: A Diffusion-Based Attacker Against Aesthetics-Oriented Black-Box Models}},
+  author = {Shuai He and Shuntian Zheng and Anlong Ming and Yanni Wang and Huadong Ma},
+  journal = {IEEE Transactions on Image Processing (TIP)},
+  volume = {34},
+  pages = {5300--5311},
+  year = {2025},
+  doi = {10.1109/tip.2025.3594068}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="image" data-first="0">
+          <div class="where">NeurIPS 2024</div>
+          <div>
+            <p class="title">Rethinking No-Reference Image Exposure Assessment from Holism to Pixel: Models, Datasets and Benchmarks</p>
+            <p class="authors">Shuai He, <b>Shuntian Zheng</b>, Anlong Ming, Banyu Wu, Huadong Ma</p>
+            <div class="links"><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/eda3ee49bf6e868c35dc741948517891-Abstract-Conference.html">Paper</a><details><summary>BibTeX</summary><pre>@inproceedings{he2024rethinking,
+  title = {{Rethinking No-Reference Image Exposure Assessment from Holism to Pixel: Models, Datasets and Benchmarks}},
+  author = {Shuai He and Shuntian Zheng and Anlong Ming and Banyu Wu and Huadong Ma},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume = {37},
+  pages = {131596--131617},
+  year = {2024},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2024/hash/eda3ee49bf6e868c35dc741948517891-Abstract-Conference.html}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="other" data-first="0">
+          <div class="where">JOCN 2024</div>
+          <div>
+            <p class="title">Controlled Node Dialogue in IoT Networks Based on Nonlocal Orthogonal Product States</p>
+            <p class="authors">Bichen Che, <b>Shuntian Zheng</b>, Zhao Dou, Xiubo Chen, Lixiang Li, Jian Li, Yixian Yang</p>
+            <div class="links"><a href="https://doi.org/10.1364/jocn.503353">DOI</a><details><summary>BibTeX</summary><pre>@article{che2024controlled,
+  title = {{Controlled Node Dialogue in IoT Networks Based on Nonlocal Orthogonal Product States}},
+  author = {Bichen Che and Shuntian Zheng and Zhao Dou and Xiubo Chen and Lixiang Li and Jian Li and Yixian Yang},
+  journal = {Journal of Optical Communications and Networking (JOCN)},
+  volume = {16},
+  number = {3},
+  pages = {317--327},
+  year = {2024},
+  doi = {10.1364/jocn.503353}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="image" data-first="0">
+          <div class="where">ACM MM 2023<span>Oral</span></div>
+          <div>
+            <p class="title">EAT: An Enhancer for Aesthetics-Oriented Transformers</p>
+            <p class="authors">Shuai He, Anlong Ming, <b>Shuntian Zheng</b>, Haobin Zhong, Huadong Ma</p>
+            <div class="links"><a href="https://doi.org/10.1145/3581783.3611881">DOI</a><details><summary>BibTeX</summary><pre>@inproceedings{he2023eat,
+  title = {{EAT: An Enhancer for Aesthetics-Oriented Transformers}},
+  author = {Shuai He and Anlong Ming and Shuntian Zheng and Haobin Zhong and Huadong Ma},
+  booktitle = {ACM International Conference on Multimedia (ACM MM)},
+  pages = {1023--1032},
+  year = {2023},
+  doi = {10.1145/3581783.3611881}
+}</pre></details></div>
+          </div>
+        </li>
+        <li class="pub" data-topic="image" data-first="0">
+          <div class="where">ICCV 2023</div>
+          <div>
+            <p class="title">Thinking Image Color Aesthetics Assessment: Models, Datasets and Benchmarks</p>
+            <p class="authors">Shuai He, Anlong Ming, Yaqi Li, Jinyuan Sun, <b>Shuntian Zheng</b>, Huadong Ma</p>
+            <div class="links"><a href="https://doi.org/10.1109/iccv51070.2023.01996">DOI</a><details><summary>BibTeX</summary><pre>@inproceedings{he2023thinking,
+  title = {{Thinking Image Color Aesthetics Assessment: Models, Datasets and Benchmarks}},
+  author = {Shuai He and Anlong Ming and Yaqi Li and Jinyuan Sun and Shuntian Zheng and Huadong Ma},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages = {21781--21790},
+  year = {2023},
+  doi = {10.1109/iccv51070.2023.01996}
+}</pre></details></div>
+          </div>
+        </li>
+        </ul></div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <h2>Experience</h2>
+        <div class="cv">
+          <div>
+            <h3>Research and education</h3>
+            <dl>
+              <div><dt>2026 – 2027</dt><dd><b>National Institute of Informatics, Tokyo</b><span>International Internship Researcher with Prof Akihiro Sugimoto. Funded by the Great Britain Sasakawa Foundation.</span></dd></div>
+              <div><dt>2026</dt><dd><b>Fudan University, Shanghai</b><span>Visiting Researcher at the Human Phenome Institute, hosted by Dr Chen Chen. Contact-free sleep-stage detection.</span></dd></div>
+              <div><dt>2024 – now</dt><dd><b>University of Warwick</b><span>PhD in Computer Science, funded by the Department.</span></dd></div>
+              <div><dt>2020 – 2024</dt><dd><b>Beijing University of Posts and Telecommunications</b><span>BEng in Computer Science.</span></dd></div>
+            </dl>
+            <h3>Industry</h3>
+            <dl>
+              <div><dt>2024</dt><dd><b>Xiaomi, Shanghai</b><span>Research intern. Automatic exposure and clarity enhancement for mobile photography.</span></dd></div>
+              <div><dt>2023</dt><dd><b>ZTE, Nanjing</b><span>Research intern. Computational photography for embedded camera systems.</span></dd></div>
+            </dl>
+          </div>
+          <div>
+            <h3>Teaching</h3>
+            <dl>
+              <div><dt>2025/26</dt><dd><b>Guest Lecturer, University of Warwick</b><span>CS345 Sensor Networks and Mobile Data Communications.</span></dd></div>
+            </dl>
+            <h3>Awards, standards and patents</h3>
+            <dl>
+              <div><dt>2024</dt><dd><b>1st place, NTIRE 2024 image quality assessment track</b><span>CVPR workshop challenge, with the BUPT laboratory team.</span></dd></div>
+              <div><dt>2023</dt><dd><b>1st place, NTIRE 2023 image quality assessment track</b><span>CVPR workshop challenge, with the BUPT laboratory team.</span></dd></div>
+              <div><dt>2023</dt><dd><b>ITU international standard</b><span>Metadata for image aesthetics assessment in mobile computational photography.</span></dd></div>
+              <div><dt>Patents</dt><dd><b>Main inventor on three patents</b><span>Image aesthetic evaluation, adversarial attacks on it, and digital-currency scholarship management.</span></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>I am open to collaboration on privacy-preserving health sensing, radar deployment and shared mmWave benchmarks. Questions about the code are welcome too.</p>
+      <div class="links"><a href="mailto:Shuntian.Zheng@warwick.ac.uk">Shuntian.Zheng@warwick.ac.uk</a><a href="https://warwick.ac.uk/fac/sci/dcs/people/u5592638/">Warwick page</a><a href="https://scholar.google.com/citations?user=rH0tMkwAAAAJ">Google Scholar</a><a href="https://github.com/DandongExpress">GitHub</a></div>
+      <p>Room MB4.20, Department of Computer Science, University of Warwick, Coventry, UK</p>
+      <p class="fine">In my spare time I like to read history. Last updated December 2026.</p>
+    </div>
+  </footer>
+  <script src="main.js"></script>
+</body>
+</html>
