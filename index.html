@@ -87,7 +87,7 @@
               <p>A simulator that turns 3D human meshes into labelled radar heatmaps. Mesh recovery from video is in development.</p>
             </li>
           </ul>
-          <div class="links docs"><a href="https://github.com/DandongExpress/RadarHPE-Toolbox/blob/HEAD/docs/MmWave_Fundamentals.md">Learn radar fundamentals</a><a href="https://github.com/DandongExpress/RadarHPE-Toolbox/blob/HEAD/docs/Tutorials.md">Toolbox tutorials</a><a href="https://github.com/DandongExpress">All projects on GitHub</a></div>
+          <div class="links docs"><a href="https://dandongexpress.github.io/RadarHPE-Toolbox/">Learn mmWave radar pose estimation, step by step</a><a href="https://dandongexpress.github.io/RadarHPE-Toolbox/fundamentals/">Radar fundamentals</a><a href="https://github.com/DandongExpress">All projects on GitHub</a></div>
         </div>
         <div id="service">
           <h2>Academic service</h2>
@@ -125,7 +125,7 @@
             <h3>Which motion cues can be trusted?</h3>
             <p>Doppler shows motion, but not only human motion. Used as an ordinary feature, it makes predicted poses jitter. PULSE scores each Doppler cue first and lets only the reliable ones guide the spatial reasoning. It has 12M parameters, takes 5.1 ms per frame, and can be plugged into existing models.</p>
             <p class="cite"><b>ICML 2026</b></p>
-            <div class="links"><a href="https://arxiv.org/abs/2605.13233">Paper</a><a href="https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation">Code</a></div>
+            <div class="links"><a href="https://arxiv.org/abs/2605.13233">Paper</a><a href="https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation">Code</a><a href="https://huggingface.co/shuntian-zheng/PULSE-mmWave-HPE">Weights</a></div>
           </div>
           <figure>
             <a href="assets/pulse.webp"><img src="assets/pulse.webp" width="1600" height="670" loading="lazy" alt="PULSE pipeline: spatial magnitude and Doppler are tokenised separately, Doppler tokens are gated by velocity, and the gated tokens guide a transformer that predicts pose."></a>
@@ -138,7 +138,7 @@
             <h3>How much has to be learned at all?</h3>
             <p>Range, angle and Doppler map directly to body shape and motion, so much of the usual learned front end can be replaced by fixed physics. This cuts parameters by 55.7% to 88.9% against representative baselines while keeping competitive accuracy, and runs at 18.2 frames per second on a Raspberry&nbsp;Pi&nbsp;5.</p>
             <p class="cite"><b>ICME 2026</b></p>
-            <div class="links"><a href="https://arxiv.org/abs/2603.08236">Paper</a><a href="https://github.com/DandongExpress/Agile-MmWave-Hpe">Code</a></div>
+            <div class="links"><a href="https://arxiv.org/abs/2603.08236">Paper</a><a href="https://github.com/DandongExpress/Agile-MmWave-Hpe">Code</a><a href="https://huggingface.co/shuntian-zheng/Agile-mmWave-HPE">Weights</a></div>
           </div>
           <figure>
             <div class="flow">
@@ -183,12 +183,11 @@
           <div>
             <p class="title">Doppler Prompting for Stable mmWave-based Human Pose Estimation</p>
             <p class="authors"><b>Shuntian Zheng</b>, Jiaqi Li, Xiaoman Lu, Shuai He, Yu Guan</p>
-            <div class="links"><a href="https://arxiv.org/abs/2605.13233">arXiv</a><a href="https://openreview.net/forum?id=T4JzJ0V69W">OpenReview</a><a href="https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation">Code</a><details><summary>BibTeX</summary><pre>@inproceedings{zheng2026doppler,
-  title = {{Doppler Prompting for Stable mmWave-based Human Pose Estimation}},
-  author = {Shuntian Zheng and Jiaqi Li and Xiaoman Lu and Shuai He and Yu Guan},
-  booktitle = {International Conference on Machine Learning (ICML)},
-  year = {2026},
-  url = {https://arxiv.org/abs/2605.13233}
+            <div class="links"><a href="https://arxiv.org/abs/2605.13233">arXiv</a><a href="https://openreview.net/forum?id=T4JzJ0V69W">OpenReview</a><a href="https://github.com/DandongExpress/Doppler-Prompting-for-Stable-mmWave-based-Human-Pose-Estimation">Code</a><a href="https://huggingface.co/shuntian-zheng/PULSE-mmWave-HPE">Weights</a><details><summary>BibTeX</summary><pre>@article{zheng2026doppler,
+  title={Doppler Prompting for Stable mmWave-based Human Pose Estimation},
+  author={Zheng, Shuntian and Li, Jiaqi and Lu, Xiaoman and He, Shuai and Guan, Yu},
+  journal={arXiv preprint arXiv:2605.13233},
+  year={2026}
 }</pre></details></div>
           </div>
         </li>
@@ -211,13 +210,11 @@
           <div>
             <p class="title">Why Learn What Physics Already Knows? Realizing Agile mmWave-based Human Pose Estimation via Physics-Guided Preprocessing</p>
             <p class="authors"><b>Shuntian Zheng</b>, Jiaqi Li, Minzhe Ni, Xiaoman Lu, Yu Guan</p>
-            <div class="links"><a href="https://arxiv.org/abs/2603.08236">arXiv</a><a href="https://doi.org/10.1109/icme66108.2026.11790633">DOI</a><a href="https://github.com/DandongExpress/Agile-MmWave-Hpe">Code</a><details><summary>BibTeX</summary><pre>@inproceedings{zheng2026learn,
-  title = {{Why Learn What Physics Already Knows? Realizing Agile mmWave-based Human Pose Estimation via Physics-Guided Preprocessing}},
-  author = {Shuntian Zheng and Jiaqi Li and Minzhe Ni and Xiaoman Lu and Yu Guan},
-  booktitle = {IEEE International Conference on Multimedia and Expo (ICME)},
-  pages = {1--6},
-  year = {2026},
-  doi = {10.1109/icme66108.2026.11790633}
+            <div class="links"><a href="https://arxiv.org/abs/2603.08236">arXiv</a><a href="https://doi.org/10.1109/icme66108.2026.11790633">DOI</a><a href="https://github.com/DandongExpress/Agile-MmWave-Hpe">Code</a><a href="https://huggingface.co/shuntian-zheng/Agile-mmWave-HPE">Weights</a><details><summary>BibTeX</summary><pre>@article{zheng2026learn,
+  title={Why Learn What Physics Already Knows? Realizing Agile mmWave-based Human Pose Estimation via Physics-Guided Preprocessing},
+  author={Zheng, Shuntian and Li, Jiaqi and Ni, Minzhe and Lu, Xiaoman and Guan, Yu},
+  journal={arXiv preprint arXiv:2603.08236},
+  year={2026}
 }</pre></details></div>
           </div>
         </li>
