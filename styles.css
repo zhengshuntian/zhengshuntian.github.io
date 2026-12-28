@@ -95,7 +95,7 @@ section h2 { font-size: clamp(1.75rem, 3.4vw, 2.3rem); font-weight: 900; letter-
 .repos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1.5rem; align-items: baseline; padding-block: 0.85rem; border-bottom: 1px solid var(--line); }
 .repos .rname { font-weight: 700; font-size: 1.12rem; }
 .repos .stars { color: var(--soft); white-space: nowrap; }
-.repos .stars span { color: var(--orange); font-weight: 900; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.repos .stars [data-repo] { color: var(--orange); font-weight: 900; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
 .repos p { grid-column: 1 / -1; max-width: 38rem; }
 .docs { margin-top: 1rem; }
 #service h3 { margin-top: 2rem; font-size: 1.12rem; font-weight: 900; }
@@ -106,6 +106,31 @@ section h2 { font-size: clamp(1.75rem, 3.4vw, 2.3rem); font-weight: 900; letter-
 .venues > div { padding-block: 0.65rem; border-bottom: 1px solid var(--line); }
 .venues dt { color: var(--soft); font-size: 0.95rem; }
 .venues dd { font-weight: 700; }
+
+/* From simulation to a real room */
+.path { display: grid; grid-template-columns: 1fr 1fr 1.2fr 1.05fr; gap: 1.75rem 3rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.stage { position: relative; }
+.pose, .field { grid-row: 1 / span 2; }
+.pose { grid-column: 3; }
+.field { grid-column: 4; }
+.pic { border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem; }
+.pic svg { display: block; width: 100%; height: 8.75rem; }
+.pic text { font: italic 400 12px "Lato", sans-serif; fill: var(--ink); }
+.path h3 { margin-top: 0.9rem; font-size: 1.3rem; font-weight: 900; }
+.path p { margin-top: 0.3rem; line-height: 1.5; }
+.path .rname { font-weight: 700; }
+.path .sub { margin-top: 0.8rem; color: var(--soft); }
+.path ul { margin-top: 0.15rem; }
+.path ul li { padding-block: 0.3rem; line-height: 1.45; }
+.path ul li + li { border-top: 1px solid var(--line); }
+.path .links { margin-top: 0.8rem; }
+.stage + .stage::before, .real + .stage::before, .real::after { content: ""; position: absolute; width: 1.9rem; height: 0.95rem; background: var(--navy);
+  clip-path: polygon(0 38%, 60% 38%, 60% 0, 100% 50%, 60% 100%, 60% 62%, 0 62%); }
+.stage + .stage::before, .real + .stage::before { left: -2.45rem; top: 4.5rem; }
+.real { position: relative; grid-column: 1 / span 2; grid-row: 2; align-self: start; padding: 0.8rem 1rem 0.9rem; border: 1.5px dashed var(--blue); border-radius: 6px; }
+.real p { margin: 0; }
+.real::after { right: -2.45rem; top: calc(50% - 0.475rem); background: var(--blue); }
+#path .fine { margin-top: 1.5rem; font-size: 0.95rem; color: var(--soft); }
 
 /* Publications */
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1.75rem; }
@@ -152,6 +177,13 @@ footer .fine { margin-top: 2rem; font-size: 0.95rem; color: #c9d8ea; }
   .study, .other, .cv, .early { grid-template-columns: minmax(0, 1fr); }
   .study { margin-top: 2.75rem; }
   .cv { gap: 2.5rem; }
+  .path { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+  .stage, .real { grid-column: 1; grid-row: auto; }
+  .stage { display: grid; grid-template-columns: minmax(8.5rem, 15rem) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .pic svg { height: auto; }
+  .path h3 { margin-top: 0; }
+  .stage + .stage::before, .real + .stage::before, .real::after { left: 3.6rem; right: auto; top: -1.85rem; transform: rotate(90deg); }
+  .real::after { display: none; }
   section { padding-block: 3rem; }
 }
 @media (max-width: 640px) {
@@ -162,6 +194,9 @@ footer .fine { margin-top: 2rem; font-size: 0.95rem; color: #c9d8ea; }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .steps .pause { grid-column: 1 / -1; }
   .flow { grid-template-columns: minmax(0, 1fr); }
+  .stage { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; }
+  .pic { padding: 0.35rem; }
+  .pic text { display: none; }
   .pub { grid-template-columns: minmax(0, 1fr); }
   .pub .where span { display: inline; margin-left: 0.5rem; }
   .cv dl > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }

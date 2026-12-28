@@ -114,7 +114,8 @@
       const live = new Map(list.map((x) => [x.name, x.stargazers_count]));
       if (!slots.every((s) => Number.isInteger(live.get(s.dataset.repo)))) return;
       let sum = 0;
-      slots.forEach((s) => { const n = live.get(s.dataset.repo); s.textContent = n; sum += n; });
+      slots.forEach((s) => { const n = live.get(s.dataset.repo); s.textContent = n; sum += n;
+        const box = s.closest(".n"); if (box && n) { box.hidden = false; box.nextElementSibling.hidden = true; } });
       document.getElementById("starsum").textContent = sum;
     })
     .catch(() => {});
